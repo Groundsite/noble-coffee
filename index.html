@@ -58,7 +58,7 @@
     .nav-left { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 1rem; }
     .nav-logo { display: flex; align-items: center; }
     .nav-logo img { max-height: 40px; width: auto; display: block; object-fit: contain; }
-    .nav-logo-mobile { display: none; position: absolute; right: 5vw; top: 50%; transform: translateY(-50%); align-items: center; }
+    .nav-logo-mobile { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); align-items: center; }
     .nav-logo-mobile img { max-height: 36px; width: auto; display: block; object-fit: contain; }
     .logo-round { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; }
     .footer-logo-round { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; }
@@ -152,6 +152,7 @@
       max-width: 500px; margin-bottom: 2.5rem; font-weight: 300; line-height: 1.8;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .hero-btn-mobile-only { display: none; }
 
     /* ─── BUTTONS ─────────────────────────────────────── */
     .btn {
@@ -349,6 +350,7 @@
       .hero { display: block; min-height: 0; }
       .hero-content { padding: 5rem 6vw 3rem; }
       .hero-btn-secondary { display: none; }
+      .hero-btn-mobile-only { display: inline-flex; }
       .hero-actions { gap: 0.6rem; }
       .hero-actions .btn { padding: 0.75rem 1.4rem; font-size: 0.78rem; }
 
@@ -449,7 +451,8 @@
           <div class="hero-actions">
             <a href="https://noblecoffee.5loyalty.com/register" target="_blank" class="btn btn-dark hero-btn-secondary">Perks & Points</a>
             <a href="https://noblecoffee.5loyalty.com/locations" target="_blank" class="btn btn-outline-light hero-btn-secondary">Locations</a>
-            <a href="https://forms.gle/tvH2JBtUf47uVW1y9" target="_blank" class="btn btn-outline-light">Join the Team</a>
+            <a href="https://forms.gle/tvH2JBtUf47uVW1y9" target="_blank" class="btn btn-outline-light hero-btn-secondary">Join the Team</a>
+            <a href="#menu" class="btn btn-outline-light hero-btn-mobile-only">Menu</a>
           </div>
         </div>
 
