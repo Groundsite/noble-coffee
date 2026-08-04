@@ -11,7 +11,7 @@ Built with plain HTML, CSS and JavaScript — no build tools, no frameworks, no 
 Once GitHub Pages is enabled (see below), the site will be live at:
 
 ```
-https://<your-username>.github.io/<repo-name>/
+https://groundsite.github.io/noble-coffee/
 ```
 
 ---
