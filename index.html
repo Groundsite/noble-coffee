@@ -349,7 +349,6 @@
       .about-image { aspect-ratio: 4/5; }
       .space-image { aspect-ratio: 4/3; }
       .reviews-grid { grid-template-columns: 1fr; }
-      .stats-strip { grid-template-columns: 1fr; gap: 1.5rem; }
       .reviews-header { flex-direction: column; align-items: flex-start; }
 
       /* Footer: drop the tagline and centre the logo instead of the
@@ -359,19 +358,23 @@
       .footer-brand p { display: none; }
       .footer-links { flex-wrap: wrap; justify-content: center; }
 
-      /* Hero: content was starting right at the top of the page and
-         getting hidden behind the fixed nav bar — push it down below the
-         nav, and hide the two hero buttons that duplicate links already
-         in the hamburger menu. */
-      /* Full 100svh min-height + bottom-pinned content left a big empty
-         gap above the text once there was only one hero button — let the
-         hero size itself to its content instead of forcing full height. */
-      .hero { min-height: 72vh; }
-      .hero-content { padding: 6.5rem 6vw 2.25rem; }
+      /* Hero: the grid + vh-based sizing kept leaving a gap above the
+         text no matter how we tuned it, because leftover space always
+         got pushed above the bottom-pinned content. Switch to plain
+         top-down flow instead — the hero is exactly as tall as its
+         content, text starts right under the nav, no leftover gap. */
+      .hero { display: block; min-height: 0; }
+      .hero-content { padding: 6.5rem 6vw 2rem; }
       .hero-btn-secondary { display: none; }
       .hero-actions { gap: 0.6rem; }
       .hero-actions .btn { padding: 0.75rem 1.4rem; font-size: 0.78rem; }
-      .stats-strip { padding: 1.75rem 6vw; }
+
+      /* Stats strip: the tall stacked brown block felt heavy on mobile —
+         make it a compact 3-up row instead, sized down to match. */
+      .stats-strip { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 1.25rem 4vw; }
+      .stat-item { text-align: center; }
+      .stat-item .num { font-size: 1.35rem; margin-bottom: 0.2rem; }
+      .stat-item .lbl { font-size: 0.56rem; letter-spacing: 0.08em; line-height: 1.3; }
 
       /* Menu items: the two-price layout (Blend / Single Origin) was
          nowrap and could crowd or clip against longer item names on
