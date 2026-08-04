@@ -339,7 +339,7 @@
          in the hamburger menu — and the logo moves to the right edge
          where Call used to sit. */
       .nav-call { display: none; }
-      .nav-right .nav-logo { display: none; }
+      .nav-left .nav-logo { display: none; }
       .nav-logo-mobile { display: flex; }
 
       .about-grid, .menu-layout, .space-grid, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -363,6 +363,10 @@
          getting hidden behind the fixed nav bar — push it down below the
          nav, and hide the two hero buttons that duplicate links already
          in the hamburger menu. */
+      /* Full 100svh min-height + bottom-pinned content left a big empty
+         gap above the text once there was only one hero button — let the
+         hero size itself to its content instead of forcing full height. */
+      .hero { min-height: 72vh; }
       .hero-content { padding: 6.5rem 6vw 2.25rem; }
       .hero-btn-secondary { display: none; }
       .hero-actions { gap: 0.6rem; }
