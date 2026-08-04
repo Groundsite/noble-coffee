@@ -58,6 +58,8 @@
     .nav-left { position: absolute; left: 5vw; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 1rem; }
     .nav-logo { display: flex; align-items: center; }
     .nav-logo img { max-height: 40px; width: auto; display: block; object-fit: contain; }
+    .nav-logo-mobile { display: none; position: absolute; right: 5vw; top: 50%; transform: translateY(-50%); align-items: center; }
+    .nav-logo-mobile img { max-height: 36px; width: auto; display: block; object-fit: contain; }
     .logo-round { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; display: block; }
     .footer-logo-round { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; }
 
@@ -333,15 +335,63 @@
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .mobile-menu { display: flex; }
+      /* Call button removed on mobile — it's redundant with the tel: link
+         in the hamburger menu — and the logo moves to the right edge
+         where Call used to sit. */
+      .nav-call { display: none; }
+      .nav-right .nav-logo { display: none; }
+      .nav-logo-mobile { display: flex; }
+
       .about-grid, .menu-layout, .space-grid, .visit-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .menu-image { position: static; aspect-ratio: 16/9; }
-      .about-image { aspect-ratio: 16/9; }
-      .space-image { aspect-ratio: 16/9; }
+      /* These images were being force-cropped to a wide 16:9 box, hiding
+         most of each photo — use taller boxes so more of the shot shows. */
+      .menu-image { position: static; aspect-ratio: 4/5; }
+      .about-image { aspect-ratio: 4/5; }
+      .space-image { aspect-ratio: 4/3; }
       .reviews-grid { grid-template-columns: 1fr; }
       .stats-strip { grid-template-columns: 1fr; gap: 1.5rem; }
       .reviews-header { flex-direction: column; align-items: flex-start; }
-      .footer-top { flex-direction: column; }
-      .footer-links { flex-wrap: wrap; }
+
+      /* Footer: drop the tagline and centre the logo instead of the
+         previous left-aligned logo + text + links stack. */
+      .footer-top { flex-direction: column; align-items: center; text-align: center; gap: 1rem; }
+      .footer-brand { flex-direction: column; }
+      .footer-brand p { display: none; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+
+      /* Hero: content was starting right at the top of the page and
+         getting hidden behind the fixed nav bar — push it down below the
+         nav, and hide the two hero buttons that duplicate links already
+         in the hamburger menu. */
+      .hero-content { padding: 6.5rem 6vw 2.25rem; }
+      .hero-btn-secondary { display: none; }
+      .hero-actions { gap: 0.6rem; }
+      .hero-actions .btn { padding: 0.75rem 1.4rem; font-size: 0.78rem; }
+      .stats-strip { padding: 1.75rem 6vw; }
+
+      /* Menu items: the two-price layout (Blend / Single Origin) was
+         nowrap and could crowd or clip against longer item names on
+         narrow phones — let it drop below the name instead of fighting
+         for the same row. */
+      .menu-item { flex-wrap: wrap; }
+      .menu-item-price-double { white-space: normal; margin-left: auto; }
+
+      /* Space "vibe / best for / peak time / stay" grid was staying at
+         2 columns all the way down to 320px, which crushed the longer
+         values — single column reads far better on small phones. */
+      .space-meta { grid-template-columns: 1fr; gap: 1.1rem; }
+
+      /* Visit action buttons + hero buttons were letting flex-wrap decide
+         widths, which could leave one button oddly narrow on its own
+         line — make wrapped buttons share width evenly. */
+      .visit-actions .btn, .hero-actions .btn { flex: 1 1 auto; text-align: center; justify-content: center; }
+    }
+
+    @media (max-width: 420px) {
+      .hero-title { font-size: clamp(1.9rem, 8vw, 2.3rem); }
+      .menu-item-price-double { gap: 0.6rem; }
+      .menu-item-price-double span { font-size: 0.82rem; }
+      section { padding: clamp(3rem, 12vw, 4rem) 6vw; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -382,6 +432,8 @@
       <!-- CLIENT: Phone number in nav Call button -->
       <a href="tel:+27844438878" class="nav-call">Call</a>
     </div>
+    <!-- Mobile-only: logo sits on the right where Call used to be -->
+    <div class="nav-logo-mobile"><img src="images/logo-nav-transparent.png" alt="Noble Coffee" /></div>
   </nav>
 
   <!-- HERO ────────────────────────────────────────────── -->
@@ -412,8 +464,8 @@
                Delete the <a> tag. Layout stays intact automatically.
           ═══════════════════════════════════════════════════════ -->
           <div class="hero-actions">
-            <a href="https://noblecoffee.5loyalty.com/register" target="_blank" class="btn btn-dark">Perks & Points</a>
-            <a href="https://noblecoffee.5loyalty.com/locations" target="_blank" class="btn btn-outline-light">Locations</a>
+            <a href="https://noblecoffee.5loyalty.com/register" target="_blank" class="btn btn-dark hero-btn-secondary">Perks & Points</a>
+            <a href="https://noblecoffee.5loyalty.com/locations" target="_blank" class="btn btn-outline-light hero-btn-secondary">Locations</a>
             <a href="https://forms.gle/tvH2JBtUf47uVW1y9" target="_blank" class="btn btn-outline-light">Join the Team</a>
           </div>
         </div>
